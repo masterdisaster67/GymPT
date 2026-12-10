@@ -1,9 +1,20 @@
+# GymPT – iPhone-Web-App
 
+## Dateien auf GitHub hochladen
+1. ZIP-Datei entpacken.
+2. Im GitHub-Repository **Add file / Datei hinzufügen → Upload files / Dateien hochladen** wählen.
+3. Alle Inhalte dieses Ordners hochladen – `index.html` muss direkt auf der obersten Ebene liegen.
+4. Commit-Nachricht eingeben und Änderungen auf `main` übernehmen.
 
+## Kostenlos veröffentlichen
+Repository → **Settings / Einstellungen → Pages**.
+Bei **Build and deployment** als Quelle **Deploy from a branch** wählen, Branch `main`, Ordner `/(root)` und **Save / Speichern**.
 
-const CACHE='gympt-shell-v1';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/gympt-192.svg','./icons/gympt-512.svg'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('./index.html'))))});
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#b7f36b"/><path d="M22 40h8v20h-8zM34 32h9v36h-9zM57 32h9v36h-9zM70 40h8v20h-8zM43 46h14v8H43z" fill="#15200f"/><text x="50" y="88" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#15200f">GymPT</text></svg># GymPT
+## Auf dem iPhone installieren
+Nach erfolgreicher Veröffentlichung die angezeigte `https://...github.io/.../`-Adresse in Safari öffnen → Teilen → Zum Home-Bildschirm.
+
+## Hinweise
+- Trainings- und Ernährungsdaten werden lokal im Browser dieses Geräts gespeichert. Es gibt keine Konten und keine Cloud-Synchronisierung.
+- Browserdaten nicht löschen, wenn die Einträge erhalten bleiben sollen. Nutze regelmäßig den JSON-Export im Bereich Fortschritt.
+- Nährwerte der Beispielrezepte sind Schätzungen.
+- GitHub Pages-Webseiten sind öffentlich erreichbar. Keine privaten Daten oder Passwörter in das Repository hochladen.

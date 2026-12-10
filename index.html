@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11170f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GymPT">
+  <meta name="description" content="Dein persönlicher Trainings- und Ernährungsbegleiter.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/gympt-192.png">
+  <link rel="icon" href="./icons/gympt-192.png" type="image/png">
+  <title>GymPT</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10140f;--panel:#1b2319;--panel2:#222d20;--line:#34412f;--text:#f2f6ed;--muted:#a8b39f;--lime:#b7f36b;--green:#4d8e38;--danger:#ff8c82}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:90px}
+    header{padding:22px 18px 16px;background:linear-gradient(135deg,#1d2b19,#11170f);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--lime);color:#15200f;display:grid;place-items:center;font-size:23px;font-weight:900}
+    h1{font-size:21px;margin:0;letter-spacing:.08em}header p{margin:2px 0 0;color:var(--muted);font-size:12px;letter-spacing:.12em}
+    main{padding:18px}.screen{display:none}.screen.active{display:block}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:25px;margin:4px 0 14px}h3{font-size:16px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
+    .stat strong{font-size:27px;display:block;margin:4px 0}.stat span{font-size:12px;color:var(--muted)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stack{display:grid;gap:9px}
+    .btn{border:0;border-radius:12px;padding:12px 15px;background:var(--lime);color:#17210f;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.full{width:100%}.btn.danger{background:#462522;color:#ffd9d5}
+    label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}input,select{width:100%;background:#11170f;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);min-width:0}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#151c13;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+    .tabs button{flex:1;max-width:150px;border:0;background:none;color:var(--muted);padding:7px 2px;font-size:11px}.tabs button b{display:block;font-size:19px;font-weight:500}.tabs button.active{color:var(--lime)}
+    .bar{height:9px;border-radius:99px;background:#34412f;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:99px}
+    .pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--lime)}
+    .listitem{padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+    .recipe{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.recipe strong{display:block}.recipe small{color:var(--muted)}
+    .notice{background:#263522;border:1px solid #49623c;color:#e4f5d6;padding:12px;border-radius:13px;font-size:13px}
+    .hidden{display:none!important}
+    @media(min-width:650px){main{padding:24px}.tabs{position:sticky;bottom:0;border:1px solid var(--line);border-radius:18px;margin:0 auto 12px;max-width:720px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand"><div class="logo">G</div><div><h1>GymPT</h1><p>TRAIN SMART · LIVE STRONG</p></div><span class="pill" style="margin-left:auto">BETA</span></div></header>
+  <main>
+    <section id="home" class="screen active">
+      <div class="eyebrow">Dein Überblick</div><h2>Schön, dass du da bist.</h2>
+      <div class="grid">
+        <div class="card stat"><span>Trainings-Sätze</span><strong id="statSets">0</strong><span>Insgesamt erfasst</span></div>
+        <div class="card stat"><span>Körpergewicht</span><strong id="statWeight">77 kg</strong><span>Letzter Eintrag</span></div>
+        <div class="card stat"><span>Protein heute</span><strong id="statProtein">0 g</strong><span>Von 125 g</span></div>
+        <div class="card stat"><span>Kalorien heute</span><strong id="statKcal">0</strong><span>Von 2.300 kcal</span></div>
+      </div>
+      <div class="card"><div class="row"><h3>Deine Trainingswoche</h3><span class="pill">OK / UK</span></div>
+        <div class="listitem row"><div><b>Montag · Oberkörper</b><div class="small">Brust, Rücken, Schultern, Arme</div></div><span>01</span></div>
+        <div class="listitem row"><div><b>Mittwoch · Unterkörper</b><div class="small">Beine und Rumpf</div></div><span>02</span></div>
+        <div class="listitem row"><div><b>Freitag · Oberkörper</b><div class="small">Oberkörper-Variante</div></div><span>03</span></div>
+      </div>
+      <button class="btn full" data-go="training">Training erfassen →</button>
+    </section>
+    <section id="training" class="screen">
+      <div class="eyebrow">Workout Log</div><h2>Training erfassen</h2>
+      <div class="card stack">
+        <div><label>Trainingseinheit</label><select id="split"><option>Oberkörper</option><option>Unterkörper</option></select></div>
+        <div><label>Übung</label><select id="exercise"><option>Bankdrücken</option><option>Latzug</option><option>Rudern</option><option>Schulterdrücken</option><option>Bizepscurls</option><option>Trizepsdrücken</option><option>Kniebeugen</option><option>Beinpresse</option><option>Beinbeuger</option><option>Beinstrecker</option><option>Wadenheben</option></select></div>
+        <div class="fields"><div><label>Gewicht (kg)</label><input id="kg" type="number" min="0" step="0.5" value="50"></div><div><label>Wiederholungen</label><input id="reps" type="number" min="1" value="10"></div></div>
+        <button class="btn full" id="addSet">+ Satz speichern</button>
+      </div>
+      <div class="card"><div class="row"><h3>Dein Protokoll</h3><span class="pill" id="setCount">0 Sätze</span></div><div id="setList" class="muted small">Noch keine Sätze erfasst.</div></div>
+    </section>
+    <section id="nutrition" class="screen">
+      <div class="eyebrow">Nutrition</div><h2>Deine Tagesziele</h2>
+      <div class="notice">Vorläufige Startwerte: 2.300 kcal · 125 g Protein · 305 g Kohlenhydrate · 65 g Fett · 32 g Ballaststoffe. Bitte als Schätzung verstehen und anhand deiner Entwicklung anpassen.</div>
+      <div class="card" style="margin-top:12px"><div class="row"><h3>Kalorien</h3><b id="kcalNow">0 / 2.300 kcal</b></div><div class="bar"><i id="kcalBar" style="width:0%"></i></div></div>
+      <div id="macroRows" class="card stack"></div>
+      <div class="card stack"><h3>Eintrag hinzufügen</h3><div class="fields"><div><label>Protein (g)</label><input id="inP" type="number" min="0" value="0"></div><div><label>Carbs (g)</label><input id="inC" type="number" min="0" value="0"></div><div><label>Fett (g)</label><input id="inF" type="number" min="0" value="0"></div><div><label>Ballaststoffe (g)</label><input id="inFiber" type="number" min="0" value="0"></div></div><button class="btn full" id="addFood">Nährwerte eintragen</button></div>
+      <div class="card stack"><h3>Körpergewicht</h3><div class="fields"><div><label>Gewicht (kg)</label><input id="bodyKg" type="number" step=".1" value="77"></div><div style="display:flex;align-items:end"><button class="btn full" id="saveWeight">Gewicht speichern</button></div></div><div id="weightHistory" class="small muted"></div></div>
+    </section>
+    <section id="recipes" class="screen">
+      <div class="eyebrow">Meal ideas</div><h2>Rezepte für deine Ziele</h2>
+      <div id="recipeList" class="stack"></div>
+      <div class="notice">Nährwerte sind Näherungswerte pro Portion. Marken, Mengen und Zubereitung können die Werte verändern.</div>
+    </section>
+    <section id="progress" class="screen">
+      <div class="eyebrow">Deine Entwicklung</div><h2>Fortschritt & Rekorde</h2>
+      <div class="card"><h3>Persönliche Bestleistungen</h3><div id="records" class="small muted">Erfasse Trainingssätze, um Rekorde zu sehen.</div></div>
+      <div class="card"><h3>Trainingshistorie</h3><div id="history" class="small muted">Noch keine Trainingsdaten.</div></div>
+      <button class="btn secondary full" id="exportData">Meine Daten exportieren (JSON)</button>
+    </section>
+  </main>
+  <nav class="tabs">
+    <button class="active" data-tab="home"><b>⌂</b>Home</button>
+    <button data-tab="training"><b>🏋</b>Training</button>
+    <button data-tab="nutrition"><b>◉</b>Ernährung</button>
+    <button data-tab="recipes"><b>♨</b>Rezepte</button>
+    <button data-tab="progress"><b>↗</b>Fortschritt</button>
+  </nav>
+</div>
+<script>
+'use strict';
+const KEY = 'gympt-v2';
+const today = () => new Date().toLocaleDateString('de-DE');
+const blankFood = () => ({p:0,c:0,f:0,fiber:0});
+const defaults = () => ({sets:[], weight:77, weights:[], foodByDay:{}, recipes:[]});
+function loadData(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const data = Object.assign(defaults(), saved && typeof saved === 'object' ? saved : {});
+    data.sets = Array.isArray(data.sets) ? data.sets : [];
+    data.weights = Array.isArray(data.weights) ? data.weights : [];
+    data.recipes = Array.isArray(data.recipes) ? data.recipes : [];
+    data.foodByDay = data.foodByDay && typeof data.foodByDay === 'object' ? data.foodByDay : {};
+    return data;
+  } catch (e) { console.warn('GymPT-Daten konnten nicht gelesen werden.', e); return defaults(); }
+}
+let db = loadData();
+const $ = id => document.getElementById(id);
+const targets = {p:125,c:305,f:65,fiber:32};
+const labels = {p:'Protein',c:'Kohlenhydrate',f:'Fett',fiber:'Ballaststoffe'};
+const foodToday = () => {
+  const key = today();
+  if (!db.foodByDay[key]) db.foodByDay[key] = blankFood();
+  return db.foodByDay[key];
+};
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(db)); render(); }
+  catch(e) { alert('Speichern fehlgeschlagen. Prüfe bitte den freien Speicherplatz deines Browsers.'); console.error(e); }
+}
+function go(id){
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('active', el.id === id));
+  document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('active', el.dataset.tab === id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+function esc(value){return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function number(id){const n = Number($(id).value); return Number.isFinite(n) ? n : NaN;}
+function render(){
+  const food = foodToday();
+  const kcal = Math.round(food.p*4 + food.c*4 + food.f*9);
+  $('statSets').textContent = db.sets.length;
+  $('statWeight').textContent = `${db.weight} kg`;
+  $('statProtein').textContent = `${Math.round(food.p*10)/10} g`;
+  $('statKcal').textContent = kcal;
+  $('kcalNow').textContent = `${kcal} / 2.300 kcal`;
+  $('kcalBar').style.width = `${Math.min(100,kcal/2300*100)}%`;
+  $('macroRows').innerHTML = Object.keys(targets).map(k => `<div><div class="row"><b>${labels[k]}</b><span>${Math.round(food[k]*10)/10} / ${targets[k]} g</span></div><div class="bar"><i style="width:${Math.min(100,food[k]/targets[k]*100)}%"></i></div></div>`).join('');
+  $('setCount').textContent = `${db.sets.length} Sätze`;
+  $('setList').innerHTML = db.sets.length ? db.sets.slice().reverse().map(s => `<div class="listitem row"><div><b>${esc(s.exercise)}</b><div class="small">${esc(s.split)} · ${esc(s.date)}</div></div><b>${s.kg} kg × ${s.reps}</b></div>`).join('') : 'Noch keine Sätze erfasst.';
+  $('weightHistory').textContent = db.weights.map(x => `${esc(x.date)}: ${x.kg} kg`).join(' · ') || 'Noch keine Messungen gespeichert.';
+  const best = {};
+  db.sets.forEach(s => {best[s.exercise] = Math.max(best[s.exercise] || 0, Number(s.kg) || 0);});
+  $('records').innerHTML = Object.keys(best).length ? Object.entries(best).map(([name,value]) => `<div class="listitem row"><b>${esc(name)}</b><b>${value} kg</b></div>`).join('') : 'Erfasse Trainingssätze, um Rekorde zu sehen.';
+  $('history').textContent = db.sets.length ? `${db.sets.length} Sätze im lokalen Trainingsprotokoll.` : 'Noch keine Trainingsdaten.';
+  $('recipeList').innerHTML = recipes.map(r => `<div class="card"><div class="row"><b>${esc(r.name)}</b><span class="pill">${esc(r.type)}</span></div><p class="small">${r.kcal} kcal · P ${r.p} g · C ${r.c} g · F ${r.f} g · Ballaststoffe ${r.fiber} g</p><p class="small">${esc(r.ingredients)}</p><button class="btn full" data-recipe="${r.id}">Zum Ernährungstagebuch hinzufügen</button></div>`).join('');
+  document.querySelectorAll('[data-recipe]').forEach(b => b.addEventListener('click', () => addRecipe(b.dataset.recipe)));
+}
+$('addSet').addEventListener('click', () => {
+  const kg = number('kg'), reps = number('reps');
+  if (!Number.isFinite(kg) || kg < 0 || !Number.isInteger(reps) || reps < 1) {alert('Bitte gültiges Gewicht (0 oder mehr) und ganze Wiederholungen ab 1 eingeben.'); return;}
+  db.sets.push({split:$('split').value,exercise:$('exercise').value,kg,reps,date:today()}); save();
+});
+$('addFood').addEventListener('click', () => {
+  const values = {p:number('inP'),c:number('inC'),f:number('inF'),fiber:number('inFiber')};
+  if (Object.values(values).some(v => !Number.isFinite(v) || v < 0)) {alert('Bitte nur gültige Werte ab 0 eintragen.'); return;}
+  const food = foodToday(); Object.keys(values).forEach(k => food[k] += values[k]);
+  ['inP','inC','inF','inFiber'].forEach(id => $(id).value = 0); save();
+});
+$('saveWeight').addEventListener('click', () => {
+  const kg = number('bodyKg'); if (!Number.isFinite(kg) || kg < 20 || kg > 500) {alert('Bitte ein plausibles Körpergewicht zwischen 20 und 500 kg eingeben.'); return;}
+  db.weight = kg; db.weights.push({kg,date:today()}); save();
+});
+$('exportData').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(db,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='gympt-daten.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+const recipes = [
+{id:'skyr',name:'Protein-Skyr-Bowl',type:'Frühstück',kcal:430,p:38,c:53,f:6,fiber:8,ingredients:'300 g Skyr · 50 g Haferflocken · 100 g Beeren · 10 g Honig'},
+{id:'chicken',name:'Chicken Rice Bowl',type:'Mittagessen',kcal:570,p:52,c:54,f:12,fiber:6,ingredients:'150 g gegarte Hähnchenbrust · 150 g gekochter Reis · 150 g Brokkoli · 5 g Olivenöl'},
+{id:'curry',name:'Tofu-Linsen-Curry',type:'Abendessen',kcal:620,p:37,c:55,f:25,fiber:17,ingredients:'150 g Tofu · 150 g gekochte Linsen · Tomaten · Spinat · Kokosmilch'},
+{id:'toast',name:'Cottage-Cheese-Toast',type:'Snack',kcal:310,p:25,c:34,f:8,fiber:6,ingredients:'100 g körniger Frischkäse · 2 Scheiben Vollkornbrot · Tomaten'}
+];
+function addRecipe(id){
+  const r = recipes.find(item => item.id === id); if (!r) return;
+  const food = foodToday(); ['p','c','f','fiber'].forEach(k => food[k] += r[k]);
+  db.recipes.push({name:r.name,date:today()}); save(); alert(`${r.name} wurde zu den heutigen Nährwerten hinzugefügt.`);
+}
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline-Funktion konnte nicht aktiviert werden:',err)));
+}
+</script>
+</body></html>

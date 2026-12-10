@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "GymPT – Training & Ernährung",
+  "short_name": "GymPT",
+  "description": "Dein persönlicher Trainings- und Ernährungsbegleiter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10140f",
+  "theme_color": "#11170f",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icons/gympt-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/gympt-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
