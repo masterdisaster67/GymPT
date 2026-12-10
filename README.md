@@ -1,3 +1,46 @@
+G
+GymPT
+TRAIN SMART · LIVE STRONG
+BETA
+DEIN ÜBERBLICK
+Schön, dass du da bist.
+Trainings-Sätze
+0
+Insgesamt erfasst
+Körpergewicht
+77 kg
+Letzter Eintrag
+Protein heute
+0 g
+Von 125 g
+Kalorien heute
+0
+Von 2.300 kcal
+Deine Trainingswoche
+OK / UK
+Montag · Oberkörper
+Brust, Rücken, Schultern, Arme
+01
+Mittwoch · Unterkörper
+Beine und Rumpf
+02
+Freitag · Oberkörper
+Oberkörper-Variante
+03
+Training erfassen →
+⌂
+Home
+🏋
+Training
+◉
+Ernährung
+♨
+Rezepte
+↗
+Fortschritt
+
+
+
 const CACHE='gympt-shell-v1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/gympt-192.svg','./icons/gympt-512.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
